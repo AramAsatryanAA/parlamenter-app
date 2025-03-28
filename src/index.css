@@ -1,0 +1,65 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: "Inter", sans-serif;
+}
+
+/* Custom scrollbar  */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 12px;
+  padding-right: 40px;
+}
+.custom-scrollbar::-webkit-scrollbar-track,
+.trophies-scrollbar::-webkit-scrollbar-track {
+  background-color: #5b44eb;
+  border-radius: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb,
+.trophies-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #7a66ff;
+  border-radius: 6px;
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply text-text-primary bg-app-background text-[14px] leading-[1.59] antialiased;
+  }
+  img {
+    @apply h-full w-full object-cover;
+  }
+  button {
+    @apply flex items-center justify-center transition-all disabled:cursor-not-allowed;
+  }
+}
+
+@layer utilities {
+  .font-inter {
+    font-family: "Inter", sans-serif;
+  }
+  .font-bebas {
+    font-family: "Bebas Neue", sans-serif;
+  }
+}
+
+@layer components {
+  .app-wrapper {
+    @apply relative mx-auto flex min-h-dvh w-dvw max-w-[1440px] flex-col justify-between overflow-hidden;
+  }
+  .app-container {
+    @apply relative mx-auto flex h-full w-full max-w-[1280px] flex-grow flex-col justify-between overflow-hidden pb-7 pt-11;
+  }
+  .section-padding {
+    @apply px-2 xsm:px-4 md:px-6 lg:px-8 xl:px-4 2xl:px-0;
+  }
+  .content-card {
+    @apply rounded-[14px] bg-[#4933D9]/25 backdrop-blur-lg;
+  }
+}
